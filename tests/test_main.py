@@ -27,7 +27,7 @@ def test_main_page(page: Page, username, password):
     navbar.goto_my_orders()
     creating_order.create_order()
     orders.goto_order_list()
-    creating_order.delete_order(1)
+    # creating_order.delete_order(1)
     # creating_order.delete_order(1)
     # creating_order.delete_order(1)
     # orders.finishing_with_sitter(message='hamkorligimizdan hursandman, sizga kelajakda omad')

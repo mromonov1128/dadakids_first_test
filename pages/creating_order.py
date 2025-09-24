@@ -146,7 +146,7 @@ class CreateOrderPage:
 
     def add_location(self):
         self.click_to_map_btn.click()
-        self.click_to_map.click(position={"x": 410, "y": 272})
+        self.click_to_map.click(position={"x":418,"y":348})
 
     def fill_description(self):
         self.description_button.click()
