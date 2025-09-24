@@ -12,10 +12,10 @@ class CreateOrderPage:
         self.create_btn = page.get_by_role("button", name="Создать")
 
         # Date
-        self.date_from = page.get_by_placeholder("От").nth(0)
-        self.first_data = page.get_by_role('gridcell').filter(has_text='24').nth(0)
-        self.date_to = page.get_by_placeholder("До").nth(0)
-        self.second_data = page.get_by_role('gridcell').filter(has_text='30').nth(0)
+        self.date_from = page.locator('input.dp__input').first
+        self.first_data = page.get_by_role('gridcell').filter(has_text='24').first
+        self.date_to = page.locator('input.dp__input').last
+        self.second_data = page.get_by_role('gridcell').filter(has_text='30').first
 
         self.full_time_checkbox = page.locator('div.flex.gap-2 div.cursor-pointer').nth(1)
 
@@ -94,6 +94,7 @@ class CreateOrderPage:
 
     def fill_form(self):
         try:
+            self.date_from.wait_for(timeout=3000)
             self.add_date()
             self.time_from.fill("08:00")
             self.time_to.fill("16:00")

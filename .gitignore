@@ -21,6 +21,7 @@ Thumbs.db
 test-results/
 playwright-report/
 traces/
+videos/
 
 # Logs
 *.log

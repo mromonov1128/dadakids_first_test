@@ -20,10 +20,16 @@ class HomePage:
         self.about_link = page.locator("div.flex-col a[href='/about-us']")
 
     def accept_cookies(self):
-        self.cookie.click()
-        self.question1.click()
-        self.page.wait_for_timeout(1000)
-        self.question2.click()
+        if self.cookie.is_visible(timeout=2000):
+            self.cookie.click()
+            if self.question1.is_visible(timeout=2000):
+                self.question1.click()
+                self.page.wait_for_timeout(1000)
+            if self.question2.is_visible():
+                self.question2.click()
+            print("Cookie banner yopildi ✅")
+        else:
+            print("Cookie banner chiqmagan 🚀")
 
 
 class Navbar:
@@ -35,13 +41,22 @@ class Navbar:
         self.about_link = page.locator("div.items-center a[href='/about-us']")
         self.signin = page.get_by_role('button', name='Войти')
         self.signup = page.get_by_role('button', name='Регистрация')
-        self.user_photo = page.get_by_role('button', name='')
+        self.user_photo = page.locator('div.relative div.cursor-pointer img').last
+        self.profile_btn = page.locator("span.text-base", has_text="Профиль")
+        self.settings = page.locator("span.text-base", has_text="Настройки")
+        self.settings = page.locator("span.text-base", has_text="Уведомления")
+        self.settings = page.locator("span.text-base", has_text="Выйти")
 
     def goto_sign_in(self):
-        self.home_link.click()
-        self.signin.click()
+        if self.signin.is_visible():
+            self.home_link.click()
+            self.signin.click()
+            return True
+        else:
+            return False
 
     def goto_sign_up(self):
+
         self.home_link.click()
         self.signup.click()
 
@@ -53,3 +68,14 @@ class Navbar:
 
     def goto_my_orders(self):
         self.orders_link.click()
+
+    def signin_btn(self):
+        return self.signin
+
+    def user_image_btn(self):
+        return self.user_photo
+
+    def goto_profile(self):
+
+        self.user_photo.click()
+        self.profile_btn.click()

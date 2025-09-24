@@ -9,7 +9,7 @@ class My_orders:
         self.orders_list_button = page.get_by_text("Объявление")
         self.finished_list_button = page.get_by_text("Завершено")
         self.cancelled_list_button = page.get_by_text("Отменено")
-        self.chat_button = page.get_by_role('button', name='Чат').nth(1)
+        self.chat_button = page.get_by_role('button', name='Чат').last
         self.finish_button = page.get_by_role('button', name='Завершить').nth(0)
         self.active_list_cancel_button = page.get_by_role('button', name='Отмена')
         self.active_list_info_button = page.get_by_role('button', name='Детали')
@@ -18,9 +18,15 @@ class My_orders:
         self.finishing_modal_cancel = page.get_by_role('button', name='Отмена')
         self.finishing_modal_accept = page.get_by_role('button', name='Ок')
         self.create_order = page.get_by_role('button', name='Создать заказ')
+        self.chat_list = page.locator('#chatList')
 
     def goto_chat(self):
         self.chat_button.click()
+
+    def send_message(self, user, message):
+        self.chat_list.get_by_text(user).click()
+        self.page.keyboard.type(text=message)
+        self.page.keyboard.press('Enter')
 
     def goto_active_list(self):
         self.active_list_button.click()
